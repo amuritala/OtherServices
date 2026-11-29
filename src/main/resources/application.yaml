@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: corebanking
+
+  datasource:
+    # JDBC URL format: jdbc:oracle:thin:@<host>:<port>:<sid> or /<service_name>
+    url: jdbc:oracle:thin:@10.1.12.65:1521/ORCL
+    username: FC1403
+    password: SKY6BANK1403
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 600000
+      connection-timeout: 30000
+
+  jpa:
+    database: ORACLE
+    database-platform: org.hibernate.dialect.OracleDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 9089
