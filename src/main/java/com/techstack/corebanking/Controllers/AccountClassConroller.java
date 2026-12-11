@@ -1,25 +1,24 @@
 package com.techstack.corebanking.Controllers;
 
 import com.techstack.corebanking.Repository.*;
-import com.techstack.corebanking.dto.NinRequest;
-import com.techstack.corebanking.dto.NinResponse;
-import com.techstack.corebanking.dto.TelePhoneRequest;
-import com.techstack.corebanking.dto.UpdateNinRequest;
+import com.techstack.corebanking.dto.*;
 import com.techstack.corebanking.model.AccountClass;
 import com.techstack.corebanking.model.CustomerCategory;
 import com.techstack.corebanking.model.Locations;
-import com.techstack.corebanking.model.NinModel;
 import com.techstack.corebanking.service.CustomerService;
-import jakarta.validation.Valid;
+import com.techstack.corebanking.service.CustomerSignatureService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.repository.query.Param;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/accountclass")
+@RequiredArgsConstructor
+
 public class AccountClassConroller {
 
     @Autowired
@@ -34,6 +33,14 @@ public class AccountClassConroller {
 
     @Autowired
     private CustomerService customerService;
+
+    @Autowired
+    private CustomerSignatureRepository customerRespository;
+
+
+
+    @Autowired
+    private   CustomerSignatureService customerSignatureServicee;
 
 
     @GetMapping("/accountClass")
@@ -72,12 +79,29 @@ public class AccountClassConroller {
     }
 
 
-    @PostMapping("/updateTelehone")
+    @PostMapping("/updateTelephone")
     public ResponseEntity<String> updatetelephone(@RequestBody TelePhoneRequest request) {
 
         String response = customerService.updateCustomerTelePhone(request);
 
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/InsertMandate")
+    public ResponseEntity<?> saveCustomerSignature(
+            @RequestBody CustomerSignatureRequest request) {
+
+        String cifSigId =
+                customerSignatureServicee.saveCustomerSignature(request);
+
+        return ResponseEntity.ok(
+                Map.of(
+                        "status", "SUCCESS",
+                        "message", "Customer signature and passport image saved successfully",
+                        "cifId", request.getCifId(),
+                        "cifSigId", cifSigId
+                )
+        );
     }
 
 

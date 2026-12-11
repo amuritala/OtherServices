@@ -26,3 +26,20 @@ spring:
 
 server:
   port: 9089
+
+  servlet:
+    multipart:
+      # Maximum file upload size
+      max-file-size: 10MB
+
+      # Maximum total multipart request size
+      max-request-size: 20MB
+
+      tomcat:
+        # Tomcat maximum HTTP POST form request size
+        max-http-form-post-size: 20MB
+
+  spring:
+    jackson:
+      parser:
+        allow-unquoted-control-chars=true:

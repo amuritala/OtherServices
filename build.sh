@@ -5,7 +5,7 @@ IMAGE_NAME="other-service"
 VERSION=v1
 REGISTRY="docker.io/techstackimagerepo"  # e.g., docker.io/username, myregistry.azurecr.io
 FULL_IMAGE_NAME="${REGISTRY}/${IMAGE_NAME}:${VERSION}"
-LATEST_TAG="${REGISTRY}/${IMAGE_NAME}:1.0"
+LATEST_TAG="${REGISTRY}/${IMAGE_NAME}:1.3"
 
 # Build JAR
 echo "Building JAR..."
