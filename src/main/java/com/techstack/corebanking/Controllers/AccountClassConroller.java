@@ -3,6 +3,7 @@ package com.techstack.corebanking.Controllers;
 import com.techstack.corebanking.Repository.*;
 import com.techstack.corebanking.dto.*;
 import com.techstack.corebanking.model.AccountClass;
+import com.techstack.corebanking.model.BranchModel;
 import com.techstack.corebanking.model.CustomerCategory;
 import com.techstack.corebanking.model.Locations;
 import com.techstack.corebanking.service.CustomerService;
@@ -30,6 +31,9 @@ public class AccountClassConroller {
 
     @Autowired
     private NinRespository ninRespository;
+
+    @Autowired
+    private BranchRepository branchrepository;
 
     @Autowired
     private CustomerService customerService;
@@ -104,5 +108,10 @@ public class AccountClassConroller {
         );
     }
 
+    @GetMapping("/branches")
+    public ResponseEntity<List<BranchModel>> getAllBranches() {
+        List<BranchModel>  branches = branchrepository.listBranchNative() ;
+        return ResponseEntity.ok(branches);
+    }
 
 }
